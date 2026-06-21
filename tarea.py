@@ -218,3 +218,78 @@ def mostrar_prestamos(lista_prestamos):
             print("Seguimiento: No requiere atención especial")
     
     print(f"\nTotal de préstamos: {len(lista_prestamos)}")
+
+
+# MENÚ PRINCIPAL
+
+
+def mostrar_menu():
+
+    print("MENÚ PRINCIPAL")
+
+    print("1. Registrar préstamo")
+    print("2. Buscar préstamo")
+    print("3. Eliminar préstamo")
+    print("4. Actualizar seguimiento")
+    print("5. Mostrar préstamos")
+    print("6. Salir")
+
+
+def ejecutar_menu():
+
+    print("  BIENVENIDO AL SISTEMA DE PRÉSTAMOS")
+    
+    # Ciclo principal del programa
+    while True:
+        mostrar_menu()
+        
+        # Solicitar la opción al usuario
+        opcion = input("Seleccione una opción (1-6): ")
+        
+        # Procesar la opción seleccionada
+        if opcion == '1':
+            # Registrar préstamo
+            registrar_prestamo(prestamos)
+            
+        elif opcion == '2':
+            # Buscar préstamo
+            print("\n--- BUSCAR PRÉSTAMO ---")
+            codigo = input("Ingrese el código del préstamo a buscar: ")
+            encontrado, resultado = buscar_prestamo(codigo, prestamos)
+            
+            if encontrado:
+                # Mostrar los datos del préstamo encontrado
+                prestamo = prestamos[resultado]
+                print(f"✓ Préstamo encontrado en la posición #{resultado + 1}")
+                print(f"  Título: {prestamo['titulo_libro']}")
+                print(f"  Categoría: {prestamo['categoria']}")
+                print(f"  Días: {prestamo['dias_prestamo']}")
+                print(f"  Multa: ${prestamo['multa_pendiente']:,.0f}")
+            else:
+                print(f"✗ {resultado}")
+            
+        elif opcion == '3':
+            # Eliminar préstamo
+            eliminar_prestamo(prestamos)
+            
+        elif opcion == '4':
+            # Actualizar seguimiento
+            actualizar_seguimiento(prestamos)
+            
+        elif opcion == '5':
+            # Mostrar préstamos
+            mostrar_prestamos(prestamos)
+            
+        elif opcion == '6':
+            print("  ¡GRACIAS POR USAR EL SISTEMA!")
+            print("  Hasta luego...")
+            break
+            
+        else:
+            # Opción inválida
+            print("✗ Opción inválida. Por favor, seleccione una opción del 1 al 6")
+
+
+# Prueba de ejecuccion de menu.(PREGUNTAR SI SE PODRA USAR EN LA PRUEBA)
+if __name__ == "__main__":
+    ejecutar_menu()
