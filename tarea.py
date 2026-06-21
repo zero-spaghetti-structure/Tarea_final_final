@@ -68,3 +68,98 @@ def validar_multa(multa):
         return True, "Multa válida"
     except ValueError:
         return False, "Debe ingresar un valor numérico válido"
+    
+
+# FUNCIONES DE GESTIÓN
+
+
+def buscar_prestamo(codigo, lista_prestamos):
+    # Recorrer la lista de préstamos
+    for i, prestamo in enumerate(lista_prestamos):
+        # Si encuentra el código, retorna la posición
+        if prestamo['codigo_prestamo'] == codigo:
+            return True, i
+    
+    # Si no lo encuentra, retorna False
+    return False, "Préstamo no encontrado"
+
+def registrar_prestamo(lista_prestamos):
+
+    print("\n=== REGISTRAR NUEVO PRÉSTAMO ===")
+    
+    # Solicitar y validar el código del préstamo
+    while True:
+        codigo = input("Ingrese el código del préstamo (ejemplo: P00123): ")
+        valido, mensaje = validar_codigo(codigo, lista_prestamos)
+        if valido:
+            break
+        print(f"Error: {mensaje}")
+    
+    # Solicitar y validar el título del libro
+    while True:
+        titulo = input("Ingrese el título del libro: ")
+        valido, mensaje = validar_titulo(titulo)
+        if valido:
+            break
+        print(f"Error: {mensaje}")
+    
+    # Solicitar y validar la categoría
+    while True:
+        categoria = input("Ingrese la categoría (A=Académico, L=Literatura, C=Ciencia): ")
+        categoria = categoria.upper()  
+        valido, mensaje = validar_categoria(categoria)
+        if valido:
+            break
+        print(f"Error: {mensaje}")
+    
+    # Solicitar y validar los días de préstamo
+    while True:
+        dias = input("Ingrese los días de préstamo (1-30): ")
+        valido, mensaje = validar_dias(dias)
+        if valido:
+            dias = int(dias)  
+            break
+        print(f"Error: {mensaje}")
+    
+    # Solicitar y validar la multa pendiente
+    while True:
+        multa = input("Ingrese la multa pendiente (0 o más): ")
+        valido, mensaje = validar_multa(multa)
+        if valido:
+            multa = float(multa)  
+            break
+        print(f"Error: {mensaje}")
+    
+    # Crear el diccionario con todos los datos
+    nuevo_prestamo = {
+        'codigo_prestamo': codigo,
+        'titulo_libro': titulo,
+        'categoria': categoria,
+        'dias_prestamo': dias,
+        'multa_pendiente': multa,
+        'seguimiento': False  
+    }
+    
+    # Agregar el nuevo préstamo a la lista
+    lista_prestamos.append(nuevo_prestamo)
+    print(f"✓ Préstamo registrado exitosamente con código: {codigo}")
+
+def eliminar_prestamo(lista_prestamos):
+
+    print("\n--- ELIMINAR PRÉSTAMO ---")
+    
+    # Solicitar el código a eliminar
+    codigo = input("Ingrese el código del préstamo a eliminar: ")
+    
+    # Buscar el préstamo usando la función de búsqueda
+    encontrado, posicion = buscar_prestamo(codigo, lista_prestamos)
+    
+    if encontrado:
+        # Eliminar el préstamo de la lista usando el índice
+        prestamo_eliminado = lista_prestamos.pop(posicion)
+        print(f"✓ Préstamo con código {codigo} eliminado exitosamente")
+        print(f"  Título: {prestamo_eliminado['titulo_libro']}")
+    else:
+        print(f"✗ No se encontró ningún préstamo con el código: {codigo}")
+
+        
