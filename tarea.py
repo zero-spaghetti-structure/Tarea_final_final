@@ -162,4 +162,59 @@ def eliminar_prestamo(lista_prestamos):
     else:
         print(f"✗ No se encontró ningún préstamo con el código: {codigo}")
 
+
+# FUNCIONES DE MOSTRAR Y ACTUALIZAR
+
+def actualizar_seguimiento(lista_prestamos):
+
+    print("\n--- ACTUALIZANDO SEGUIMIENTO ---")
+    
+    # Contador para saber cuántos préstamos se actualizaron
+    contador = 0
+    
+    # Recorrer todos los préstamos
+    for prestamo in lista_prestamos:
+        # Verificar si la multa es mayor o igual a 5000
+        if prestamo['multa_pendiente'] >= 5000:
+            prestamo['seguimiento'] = True
+            contador += 1
+        else:
+            prestamo['seguimiento'] = False
+    
+    print(f"✓ Seguimiento actualizado correctamente")
+    print(f"  {contador} préstamos requieren seguimiento especial")
+    print(f"  {len(lista_prestamos) - contador} préstamos sin seguimiento")
+
+def mostrar_prestamos(lista_prestamos):
+
+    print("\n--- LISTA DE PRÉSTAMOS ---")
+    
+    # Verificar si la lista está vacía
+    if len(lista_prestamos) == 0:
+        print("No existen préstamos registrados en el sistema")
+        return
+    
+    # Mostrar cada préstamo con sus datos
+    for i, prestamo in enumerate(lista_prestamos):
+        print(f"\n--- Préstamo #{i+1} ---")
+        print(f"Código: {prestamo['codigo_prestamo']}")
+        print(f"Título: {prestamo['titulo_libro']}")
         
+        # Mostrar el nombre completo de la categoría
+        categoria_nombre = {
+            'A': 'Académico',
+            'L': 'Literatura',
+            'C': 'Ciencia'
+        }
+        print(f"Categoría: {categoria_nombre.get(prestamo['categoria'], prestamo['categoria'])}")
+        
+        print(f"Días de préstamo: {prestamo['dias_prestamo']}")
+        print(f"Multa pendiente: ${prestamo['multa_pendiente']:,.0f}")
+        
+        # Mostrar el estado de seguimiento de forma clara
+        if prestamo['seguimiento']:
+            print("Seguimiento: REQUIERE ATENCIÓN ESPECIAL")
+        else:
+            print("Seguimiento: No requiere atención especial")
+    
+    print(f"\nTotal de préstamos: {len(lista_prestamos)}")
